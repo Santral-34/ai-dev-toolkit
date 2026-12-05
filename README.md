@@ -7,9 +7,9 @@ This repo is a Claude Code **plugin marketplace** named `ai-dev-toolkit`.
 
 | Plugin | Skills | Purpose |
 |---|---|---|
-| `devtools` | `/devtools:grilling` | Interview you one question at a time to stress-test a plan or design. Claude may also start it on its own when you ask to be grilled. |
-| | `/devtools:grill-me` | Starts a grilling session. It runs only when you type it. |
-| | `/devtools:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
+| `toolkit` | `/toolkit:grilling` | Interview you one question at a time to stress-test a plan or design. Claude may also start it on its own when you ask to be grilled. |
+| | `/toolkit:grill-me` | Starts a grilling session. It runs only when you type it. |
+| | `/toolkit:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
 
 ## Install (per project)
 
@@ -27,7 +27,7 @@ another machine or a teammate, is prompted to add the marketplace and install th
     }
   },
   "enabledPlugins": {
-    "devtools@ai-dev-toolkit": true
+    "toolkit@ai-dev-toolkit": true
   }
 }
 ```
@@ -36,7 +36,7 @@ Or let the CLI write that for you, run from the project's root folder:
 
 ```
 claude plugin marketplace add Santral-34/ai-dev-toolkit
-claude plugin install devtools@ai-dev-toolkit --scope project
+claude plugin install toolkit@ai-dev-toolkit --scope project
 ```
 
 The CLI's default scope is `user`, so never leave out `--scope project`. In the in-app `/plugin` menu,
@@ -48,19 +48,19 @@ without a GitHub SSH key, use the full URL instead:
 
 ## Maintain
 
-1. Edit or add a skill under `plugins/devtools/skills/<name>/SKILL.md`. The folder name is the
+1. Edit or add a skill under `plugins/toolkit/skills/<name>/SKILL.md`. The folder name is the
    skill name.
-2. **Bump `version` in `plugins/devtools/.claude-plugin/plugin.json`.** Installed copies are cached
+2. **Bump `version` in `plugins/toolkit/.claude-plugin/plugin.json`.** Installed copies are cached
    per version, so other machines don't pick up a change made without a bump.
 3. Validate, then commit and push:
    ```
    claude plugin validate .
-   claude plugin validate plugins/devtools
+   claude plugin validate plugins/toolkit
    ```
 4. On each machine: `/plugin marketplace update ai-dev-toolkit`. You can also turn on auto-update
    for this marketplace in `/plugin` → Marketplaces.
 
-`devtools` is the one plugin in this repo and ships as a complete set: add new skills and commands
+`toolkit` is the one plugin in this repo and ships as a complete set: add new skills and commands
 to it, not to a second plugin.
 
 ## What belongs here

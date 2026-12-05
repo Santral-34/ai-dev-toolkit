@@ -4,4 +4,4 @@ description: A relentless interview to sharpen a plan or design.
 disable-model-invocation: true
 ---
 
-Run a grilling session: invoke the `grilling` skill from this plugin (`/devtools:grilling`) and follow it.
+Run a grilling session: invoke the `grilling` skill from this plugin (`/toolkit:grilling`) and follow it.

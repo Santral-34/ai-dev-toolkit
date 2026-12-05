@@ -1,5 +1,5 @@
 {
-  "name": "devtools",
+  "name": "toolkit",
   "version": "1.0.0",
   "description": "Project-agnostic workflow skills: grilling (stress-test a plan), grill-me, handoff.",
   "author": {
