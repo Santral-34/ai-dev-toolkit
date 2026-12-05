@@ -1,20 +1,24 @@
 ---
-description: Draft this project's .claude/release.json for the toolkit release commands, from what the repo already does
+description: Draft this project's .<name>/toolkit/release.json for the toolkit release commands, from what the repo already does
 model: sonnet
 allowed-tools: Read
 disable-model-invocation: true
 ---
 
-Draft `.claude/release.json`, the config every `/toolkit:release*` command needs. Inspect the repo,
+Draft `.<name>/toolkit/release.json`, the config every `/toolkit:release*` command needs. Inspect the repo,
 propose values, and write the file only after the owner approves it. This command never commits,
-pushes, or changes anything other than that one file.
+pushes, or changes anything other than that one file (and its `toolkit/` folder, if missing).
 
 First read `${CLAUDE_PLUGIN_ROOT}/release/config.md`. It defines the schema and validation rules.
 Follow its shared rules (one command at a time, never `&&`).
 
-## Step 1 — Existing config
+## Step 1 — Locate and existing config
 
-If `.claude/release.json` already exists, show it and ask whether to revise it or stop. Revising
+Find `<name>` as `config.md` describes: the first line of the root `CLAUDE.md` matching
+`^@\.([a-z0-9][a-z0-9._-]*)/settings\.md`. None → STOP. Say: "Run `/toolkit:init` first." Nothing
+is written without that import line.
+
+If `.<name>/toolkit/release.json` already exists, show it and ask whether to revise it or stop. Revising
 means drafting again with its values as the starting point.
 
 ## Step 2 — Inspect (read-only)
@@ -57,10 +61,10 @@ about anything the evidence can't decide:
 
 ## Step 4 — Write
 
-Show the final JSON in full and ask for approval. On approval, write `.claude/release.json`
+Show the final JSON in full and ask for approval. On approval, write `.<name>/toolkit/release.json`, creating `.<name>/toolkit/` if it is missing
 (2-space indent, keys in schema order, no comments, because the file is plain JSON). Then run the
 validation from `config.md` against it and report the result.
 
 Finish with:
-> `.claude/release.json` is written but not committed. Commit it through your normal flow, then run
+> `.<name>/toolkit/release.json` is written but not committed. Commit it through your normal flow, then run
 > `/toolkit:release-check`.

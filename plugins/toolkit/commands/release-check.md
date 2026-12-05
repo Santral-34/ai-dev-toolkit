@@ -1,5 +1,5 @@
 ---
-description: Release readiness gate for an integration→production release, driven by .claude/release.json
+description: Release readiness gate for an integration→production release, driven by the project's release config
 argument-hint: "[version]"
 model: sonnet
 allowed-tools: Read
@@ -11,7 +11,7 @@ first failure. This gate only checks release readiness. It does not re-run lint,
 tests; the project's PR checks and deploy workflow do that.
 
 **Setup.** Read `${CLAUDE_PLUGIN_ROOT}/release/config.md`, then load and validate
-`.claude/release.json` exactly as it says. Stop if the config is missing or invalid. Names below:
+`.<name>/toolkit/release.json` exactly as it says. Stop if the config is missing or invalid. Names below:
 **I** = integration branch, **P** = production branch, **TAG(v)** = tag prefix + v.
 
 **Optional argument**, a target version: `$ARGUMENTS`. If it is non-empty (`1.8.0` or with the tag
