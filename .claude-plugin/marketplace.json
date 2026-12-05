@@ -10,7 +10,7 @@
     {
       "name": "toolkit",
       "source": "./plugins/toolkit",
-      "description": "Project-agnostic workflow skills (grilling, grill-me, handoff) and config-driven release commands."
+      "description": "Project-agnostic workflow skills (grilling, grill-me, handoff), config-driven release commands, project setup (/toolkit:init) and a startup hook that keeps the .superpowers link in place."
     }
   ]
 }

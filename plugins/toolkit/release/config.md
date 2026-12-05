@@ -5,11 +5,18 @@ load and validate it, and the rules all release commands share.
 
 ## Where the config lives
 
-`.claude/release.json` at the repository root (`git rev-parse --show-toplevel`). It is committed with
-the project, so everyone who releases the project uses the same values.
+`.<name>/toolkit/release.json` at the repository root (`git rev-parse --show-toplevel`). It is committed
+with the project, so everyone who releases the project uses the same values.
 
-**No config file → STOP.** Say: "This project has no `.claude/release.json`. Run `/toolkit:release-init`
-to draft one." Never infer branches, workflows or a changelog file from the repo in any command other
+Find `<name>` in the root `CLAUDE.md`: the first line matching `^@\.([a-z0-9][a-z0-9._-]*)/settings\.md`
+(trailing whitespace or a CR is allowed). That is the import line `/toolkit:init` writes.
+
+- **No `CLAUDE.md`, or no such line → STOP.** Say: "This project has no tooling folder import line in
+  `CLAUDE.md`. Run `/toolkit:init` first."
+- **Import line found but `.<name>/toolkit/release.json` is missing → STOP.** Say: "This project has no
+  `.<name>/toolkit/release.json`. Run `/toolkit:release-init`."
+
+Never infer branches, workflows or a changelog file from the repo in any command other
 than `release-init`, and never fall back to defaults for a required key.
 
 ## Schema
