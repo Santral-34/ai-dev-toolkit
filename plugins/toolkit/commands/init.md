@@ -13,7 +13,7 @@ The folder name is `$ARGUMENTS` when given. Ask the owner with AskUserQuestion w
 
 Never silently rewrite existing `CLAUDE.md` rules, and never push or open a PR without asking.
 
-## Step 1 — Repo root, clean tree, existing setup
+## Step 1 â€” Repo root, clean tree, existing setup
 
 Find the repo root: `git rev-parse --show-toplevel`. Work from there for every step.
 
@@ -24,7 +24,7 @@ one file is expected: installing the plugin at project scope just modified it, a
 If `CLAUDE.md` already has a line matching `^@\.([a-z0-9][a-z0-9._-]*)/settings\.md[[:space:]]*$`
 (ignore a trailing CR), this is a re-run: the name is that folder and Step 2 is skipped.
 
-## Step 2 — Name
+## Step 2 â€” Name
 
 1. If `$ARGUMENTS` is given and valid (see below), that is the name. Do not ask. If it is given but
    invalid, say why and ask for a name. This is the one case where a name question happens despite an
@@ -40,7 +40,7 @@ If `CLAUDE.md` already has a line matching `^@\.([a-z0-9][a-z0-9._-]*)/settings\
 Strip a leading dot from the name. Valid means it matches `^[a-z0-9][a-z0-9._-]*$` and is not `git`,
 `github` or `claude`. If it fails, say why and ask again. The folder is `.<name>/`.
 
-## Step 3 — What is missing
+## Step 3 â€” What is missing
 
 Change nothing yet. Work out which of these are missing or different:
 
@@ -57,7 +57,7 @@ set up" and list anything the hook reported, such as a link problem. Stop there.
 If only the link is missing, fix it with Step 8 on the current branch and finish. There is nothing to
 commit and no branch is needed.
 
-## Step 4 — Branch
+## Step 4 â€” Branch
 
 Something tracked needs adding or changing, so move to `chore/toolkit-init` before writing any file.
 Get the current branch: `git branch --show-current`.
@@ -68,7 +68,7 @@ Get the current branch: `git branch --show-current`.
 - Otherwise: `git switch -c chore/toolkit-init`. Working-tree changes, such as `.claude/settings.json`,
   come along.
 
-## Step 5 — Settings file
+## Step 5 â€” Settings file
 
 Read `${CLAUDE_PLUGIN_ROOT}/init/settings.template.md`. Replace every `{{FOLDER}}` with the name.
 
@@ -76,7 +76,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/init/settings.template.md`. Replace every `{{FOLDER}
 - If it exists, show a diff between it and what the template would produce. Write only on approval.
   If they are identical, say so and move on.
 
-## Step 6 — Import line
+## Step 6 â€” Import line
 
 Make sure `CLAUDE.md` contains the line `@.<name>/settings.md` on its own line, exactly once.
 
@@ -85,7 +85,7 @@ Make sure `CLAUDE.md` contains the line `@.<name>/settings.md` on its own line, 
 - Otherwise append it after the first heading block (the first heading and the paragraph under it),
   with a blank line either side. Do not ask. The owner ran init.
 
-## Step 7 — Ignore entries
+## Step 7 â€” Ignore entries
 
 Make sure `.gitignore` (create it if missing) contains each of these lines, adding any that no line
 equals:
@@ -95,7 +95,7 @@ equals:
 
 An old `/.superpowers/` line is harmless; leave it. Keep the file's existing line endings.
 
-## Step 8 — Link
+## Step 8 â€” Link
 
 1. If `.superpowers` is a real folder, not a link (`[ -L .superpowers ]` is false and
    `[ -d .superpowers ]` is true), move its contents into `.<name>/.superpowers/`. Create the target
@@ -105,14 +105,14 @@ An old `/.superpowers/` line is harmless; leave it. Keep the file's existing lin
    line starting `toolkit:` is a problem: show it to the owner.
 3. Check `[ -L .superpowers ]`. If it is not a link, report that plainly.
 
-## Step 9 — Overlap
+## Step 9 â€” Overlap
 
 Search `CLAUDE.md` for existing location rules: `docs/superpowers`, `superpowers/specs`,
 `superpowers/plans`, `.superpowers`. Ignore the import line itself. Quote each hit with its line
 number. If there are hits, ask whether to remove the inline copy now that `settings.md` covers it.
 Remove only what the owner approves. With no hits, say so.
 
-## Step 10 — Commit
+## Step 10 â€” Commit
 
 1. Stage only what init created or changed, each path in its own `git add`: `.<name>/settings.md`,
    `CLAUDE.md`, `.gitignore`, and `.claude/settings.json` if it is new or modified (the project-scope
