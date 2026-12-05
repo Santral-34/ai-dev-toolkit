@@ -15,17 +15,28 @@ One plugin, shipped as a complete set.
 | `/toolkit:grill-me` | Starts a grilling session. It runs only when you type it. |
 | `/toolkit:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
 
-### Release commands
-
-For projects that release by merging an integration branch (for example `develop`) into a
-production branch (for example `main`). Each project describes itself in `.claude/release.json`;
-the reference is [`plugins/toolkit/release/config.md`](plugins/toolkit/release/config.md). Without
-that file every release command stops. Only you can start these commands: Claude never runs them on
-its own.
+### Project setup
 
 | Command | What it does |
 |---|---|
-| `/toolkit:release-init` | Inspects the repo and drafts `.claude/release.json`. Writes it only after you approve. |
+| `/toolkit:init [folder-name]` | Sets up the project's tooling folder `.<name>/`, the one hidden folder for everything plugins produce. Writes `.<name>/settings.md`, imports it from `CLAUDE.md`, ignores `/.superpowers/`, links `.superpowers` to `.<name>/.superpowers/`, and commits the result on branch `chore/toolkit-init`. It asks before pushing or opening a PR. Safe to re-run. |
+
+A SessionStart hook keeps the link alive: in a project whose `CLAUDE.md` imports `.<name>/settings.md`,
+it recreates a missing `.superpowers` link (a junction on Windows, a symlink elsewhere). In any other
+project it does nothing, and it never touches a real `.superpowers/` folder.
+
+### Release commands
+
+For projects that release by merging an integration branch (for example `develop`) into a
+production branch (for example `main`). Run `/toolkit:init` first. Each project then describes itself
+in `.<name>/toolkit/release.json`, found through the `CLAUDE.md` import line; the reference is
+[`plugins/toolkit/release/config.md`](plugins/toolkit/release/config.md). Without that import line,
+or without the file, every release command stops. Only you can start these commands: Claude never
+runs them on its own.
+
+| Command | What it does |
+|---|---|
+| `/toolkit:release-init` | Inspects the repo and drafts `.<name>/toolkit/release.json`. Needs `/toolkit:init` to have run. Writes it only after you approve. |
 | `/toolkit:release-check [version]` | Read-only readiness gate: one table of PASS / WARN / FAIL checks. |
 
 **Status: in testing.** The commands are being tested on a project with semver tags, a Keep a
@@ -62,6 +73,8 @@ claude plugin install toolkit@ai-dev-toolkit --scope project
 
 The CLI's default scope is `user` for both commands, so never leave out `--scope project`. In the in-app `/plugin` menu,
 pick **project** when it asks for the scope.
+
+Install, then run `/toolkit:init`.
 
 The repo is public, so no GitHub access is needed. If the `owner/repo` form fails on a machine
 without a GitHub SSH key, use the full URL instead:
