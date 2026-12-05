@@ -1,0 +1,9 @@
+{
+  "name": "devtools",
+  "version": "1.0.0",
+  "description": "Project-agnostic workflow skills: grilling (stress-test a plan), grill-me, handoff.",
+  "author": {
+    "name": "Santral-34"
+  },
+  "repository": "https://github.com/Santral-34/ai-dev-toolkit"
+}

@@ -1,0 +1,63 @@
+# ai-dev-toolkit
+
+Shared Claude Code skills and commands, kept in one place and installed into any project as a plugin.
+This repo is a Claude Code **plugin marketplace** named `ai-dev-toolkit`.
+
+## Plugins
+
+| Plugin | Skills | Purpose |
+|---|---|---|
+| `devtools` | `/devtools:grilling` | Interview you one question at a time to stress-test a plan or design. Claude may also start it on its own when you ask to be grilled. |
+| | `/devtools:grill-me` | Starts a grilling session. It runs only when you type it. |
+| | `/devtools:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
+
+## Install (once per machine)
+
+In Claude Code:
+
+```
+/plugin marketplace add Santral-34/ai-dev-toolkit
+/plugin install devtools@ai-dev-toolkit
+```
+
+The repo is private, so the machine needs git access to it (`gh auth login` or a git credential helper).
+
+### Auto-enable for everyone working in a repo (optional)
+
+Add this to that repo's `.claude/settings.json`. Teammates who open the repo will be prompted to
+add the marketplace and install the plugin:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ai-dev-toolkit": {
+      "source": { "source": "github", "repo": "Santral-34/ai-dev-toolkit" }
+    }
+  },
+  "enabledPlugins": {
+    "devtools@ai-dev-toolkit": true
+  }
+}
+```
+
+## Maintain
+
+1. Edit or add a skill under `plugins/devtools/skills/<name>/SKILL.md`. The folder name is the
+   skill name.
+2. **Bump `version` in `plugins/devtools/.claude-plugin/plugin.json`.** Installed copies are cached
+   per version, so other machines don't pick up a change made without a bump.
+3. Validate, then commit and push:
+   ```
+   claude plugin validate .
+   claude plugin validate plugins/devtools
+   ```
+4. On each machine: `/plugin marketplace update ai-dev-toolkit`. You can also turn on auto-update
+   for this marketplace in `/plugin` → Marketplaces.
+
+To add another plugin, create `plugins/<name>/.claude-plugin/plugin.json` and add an entry for it to
+`.claude-plugin/marketplace.json`.
+
+## What belongs here
+
+Only project-agnostic skills. A skill that hardcodes one project's branches, paths or release
+process stays in that project's own `.claude/skills/`.

@@ -1,0 +1,16 @@
+{
+  "name": "ai-dev-toolkit",
+  "owner": {
+    "name": "Santral-34"
+  },
+  "metadata": {
+    "description": "Shared Claude Code skills and commands, maintained in one place and installed into any project."
+  },
+  "plugins": [
+    {
+      "name": "devtools",
+      "source": "./plugins/devtools",
+      "description": "Project-agnostic workflow skills: grilling (stress-test a plan), grill-me, handoff."
+    }
+  ]
+}
