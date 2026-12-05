@@ -33,6 +33,13 @@ t_noop_without_import() {
   [ $RC = 0 ] && [ -z "$OUT" ] && [ ! -e "$REPO/.superpowers" ] && [ ! -L "$REPO/.superpowers" ]
 }
 
+t_noop_without_import_line() {
+  new_repo; printf '# Project\nSee docs.\n' > "$REPO/CLAUDE.md"; run_script
+  local dots; dots="$(ls -A "$REPO" | grep -v -x -e .git -e CLAUDE.md)"
+  [ $RC = 0 ] && [ -z "$OUT" ] && [ -z "$dots" ] \
+    && [ ! -e "$REPO/.superpowers" ] && [ ! -L "$REPO/.superpowers" ]
+}
+
 t_creates_link() {
   new_repo; printf '@.acme/settings.md\n' > "$REPO/CLAUDE.md"; run_script
   [ $RC = 0 ] && [ -z "$OUT" ] && [ -L "$REPO/.superpowers" ] && [ -d "$REPO/.acme/.superpowers" ] || return 1
@@ -59,7 +66,7 @@ t_idempotent() {
 t_real_folder_left_alone() {
   new_repo; printf '@.acme/settings.md\n' > "$REPO/CLAUDE.md"
   mkdir "$REPO/.superpowers"; echo k > "$REPO/.superpowers/keep"; run_script
-  [ $RC = 0 ] && [[ "$OUT" == toolkit:* ]] && [ "$(printf '%s\n' "$OUT" | wc -l)" = 1 ] \
+  [ $RC = 0 ] && [[ "$OUT" == toolkit:* ]] && [ "$(printf '%s\n' "$OUT" | wc -l | tr -d ' ')" = 1 ] \
     && [ -f "$REPO/.superpowers/keep" ] && [ ! -L "$REPO/.superpowers" ]
 }
 
@@ -85,7 +92,7 @@ t_rejects_dotdot_name() {
     && [ ! -e "$parent/.superpowers" ] && [ ! -L "$parent/.superpowers" ]
 }
 
-for name in noop_without_import creates_link detects_import_with_crlf idempotent \
+for name in noop_without_import noop_without_import_line creates_link detects_import_with_crlf idempotent \
             real_folder_left_alone recreates_missing_target link_in_path_with_spaces \
             rejects_dotdot_name; do
   "t_$name"; check "$name" $?
