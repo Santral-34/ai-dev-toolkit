@@ -67,8 +67,9 @@ prefix), validate it per `config.md` and enable check 6. If it is empty, check 6
     `paths:` filter, check whether the release range touches any matching path
     (`git diff --name-only origin/<P>...origin/<I>`). Touched → INFO "deploy will run". Untouched →
     WARN "no deploy will run for this release: none of the workflow's paths changed". Not configured →
-    INFO "deploy not verified (deploy.verify is false)".
-13. **Latest tags.** `git tag -l '<tagPrefix>*' --sort=-v:refname | head -5` → INFO. None → INFO
+    INFO "no production deploy workflow configured".
+13. **Latest tags.** `git tag -l '<tagPrefix>*' --sort=-v:refname`, first 5 lines (no `| head`: it does
+    not exist in PowerShell) → INFO. None → INFO
     "no tags yet: the next release is the first versioned one".
 14. **Release risk.** Only if `riskCheck` is set; otherwise INFO "no risk check configured".
     - Resolve the base. If `workflows.production` is set:
