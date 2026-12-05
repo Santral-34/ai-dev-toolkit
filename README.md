@@ -20,7 +20,9 @@ In Claude Code:
 /plugin install devtools@ai-dev-toolkit
 ```
 
-The repo is private, so the machine needs git access to it (`gh auth login` or a git credential helper).
+The repo is public, so no GitHub access is needed. If the `owner/repo` form fails on a machine
+without a GitHub SSH key, use the full URL instead:
+`/plugin marketplace add https://github.com/Santral-34/ai-dev-toolkit.git`
 
 ### Auto-enable for everyone working in a repo (optional)
 
