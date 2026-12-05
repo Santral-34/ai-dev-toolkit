@@ -3,13 +3,34 @@
 Shared Claude Code skills and commands, kept in one place and installed into any project as a plugin.
 This repo is a Claude Code **plugin marketplace** named `ai-dev-toolkit`.
 
-## Plugins
+## The `toolkit` plugin
 
-| Plugin | Skills | Purpose |
-|---|---|---|
-| `toolkit` | `/toolkit:grilling` | Interview you one question at a time to stress-test a plan or design. Claude may also start it on its own when you ask to be grilled. |
-| | `/toolkit:grill-me` | Starts a grilling session. It runs only when you type it. |
-| | `/toolkit:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
+One plugin, shipped as a complete set.
+
+### Workflow skills
+
+| Skill | Purpose |
+|---|---|
+| `/toolkit:grilling` | Interview you one question at a time to stress-test a plan or design. Claude may also start it on its own when you ask to be grilled. |
+| `/toolkit:grill-me` | Starts a grilling session. It runs only when you type it. |
+| `/toolkit:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
+
+### Release commands
+
+For projects that release by merging an integration branch (for example `develop`) into a
+production branch (for example `main`). Each project describes itself in `.claude/release.json`;
+the reference is [`plugins/toolkit/release/config.md`](plugins/toolkit/release/config.md). Without
+that file every release command stops. Only you can start these commands: Claude never runs them on
+its own.
+
+| Command | What it does |
+|---|---|
+| `/toolkit:release-init` | Inspects the repo and drafts `.claude/release.json`. Writes it only after you approve. |
+| `/toolkit:release-check [version]` | Read-only readiness gate: one table of PASS / WARN / FAIL checks. |
+
+**Status: in testing.** The commands are being tested on a project with semver tags, a Keep a
+Changelog file and a production deploy workflow. The versionless path (`versioning.enabled: false`)
+and the `riskCheck` module have not been run on any project yet.
 
 ## Install (per project)
 

@@ -10,7 +10,7 @@
     {
       "name": "toolkit",
       "source": "./plugins/toolkit",
-      "description": "Project-agnostic workflow skills: grilling (stress-test a plan), grill-me, handoff."
+      "description": "Project-agnostic workflow skills (grilling, grill-me, handoff) and config-driven release commands."
     }
   ]
 }

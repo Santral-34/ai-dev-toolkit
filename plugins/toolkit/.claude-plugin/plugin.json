@@ -1,7 +1,7 @@
 {
   "name": "toolkit",
-  "version": "1.0.0",
-  "description": "Project-agnostic workflow skills: grilling (stress-test a plan), grill-me, handoff.",
+  "version": "1.1.0",
+  "description": "Project-agnostic workflow skills (grilling, grill-me, handoff) and config-driven release commands.",
   "author": {
     "name": "Santral-34"
   },
