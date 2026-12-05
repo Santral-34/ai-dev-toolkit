@@ -92,9 +92,21 @@ t_rejects_dotdot_name() {
     && [ ! -e "$parent/.superpowers" ] && [ ! -L "$parent/.superpowers" ]
 }
 
+t_relinks_after_repo_move() {
+  new_repo; printf '@.acme/settings.md
+' > "$REPO/CLAUDE.md"; run_script
+  [ -L "$REPO/.superpowers" ] || return 1
+  local moved; moved="$(dirname "$REPO")/moved"
+  mv "$REPO" "$moved" || return 1
+  REPO="$moved"; run_script
+  [ $RC = 0 ] && [ -z "$OUT" ] && [ -L "$REPO/.superpowers" ] || return 1
+  echo y > "$REPO/.superpowers/y"
+  [ -f "$REPO/.acme/.superpowers/y" ]
+}
+
 for name in noop_without_import noop_without_import_line creates_link detects_import_with_crlf idempotent \
             real_folder_left_alone recreates_missing_target link_in_path_with_spaces \
-            rejects_dotdot_name; do
+            rejects_dotdot_name relinks_after_repo_move; do
   "t_$name"; check "$name" $?
 done
 

@@ -19,7 +19,7 @@ One plugin, shipped as a complete set.
 
 | Command | What it does |
 |---|---|
-| `/toolkit:init [folder-name]` | Sets up the project's tooling folder `.<name>/`, the one hidden folder for everything plugins produce. Writes `.<name>/settings.md`, imports it from `CLAUDE.md`, ignores `/.superpowers/`, links `.superpowers` to `.<name>/.superpowers/`, and commits the result on branch `chore/toolkit-init`. It asks before pushing or opening a PR. Safe to re-run. |
+| `/toolkit:init [folder-name]` | Sets up the project's tooling folder `.<name>/`, the one hidden folder for everything plugins produce. Writes `.<name>/settings.md`, imports it from `CLAUDE.md`, ignores `/.superpowers` and `/.<name>/.superpowers/`, links `.superpowers` to `.<name>/.superpowers/`, and commits the result on branch `chore/toolkit-init`. It asks before pushing or opening a PR. Safe to re-run. |
 
 A SessionStart hook keeps the link alive: in a project whose `CLAUDE.md` imports `.<name>/settings.md`,
 it recreates a missing `.superpowers` link (a junction on Windows, a symlink elsewhere). In any other

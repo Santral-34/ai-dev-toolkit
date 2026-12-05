@@ -22,25 +22,35 @@ target="$project_dir/.$name/.superpowers"
 
 mkdir -p "$target" || { echo "toolkit: could not create $target"; exit 0; }
 
+is_windows=0
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) is_windows=1 ;;
+esac
+
 if [ -L "$link" ]; then
-  exit 0
+  [ -d "$link" ] && exit 0
+  # Dangling link, e.g. the repo folder was renamed or moved (junctions store absolute targets).
+  if [ "$is_windows" = 1 ]; then
+    # rmdir without /s removes only the junction itself, never the target's contents.
+    MSYS2_ARG_CONV_EXCL='*' cmd /c rmdir "$(cygpath -w "$link")" >/dev/null 2>&1
+  else
+    echo "toolkit: the .superpowers link is broken; remove it and start a new session to recreate it"
+    exit 0
+  fi
 fi
 if [ -e "$link" ]; then
   echo "toolkit: .superpowers exists and is not a link; move it into .$name/.superpowers/ to use the shared scratch folder"
   exit 0
 fi
 
-case "$(uname -s)" in
-  MINGW*|MSYS*|CYGWIN*)
-    # Junctions need no admin rights. MSYS would rewrite /J as a path, so exclude it.
-    MSYS2_ARG_CONV_EXCL='*' cmd /c mklink /J "$(cygpath -w "$link")" "$(cygpath -w "$target")" >/dev/null 2>&1
-    ;;
-  *)
-    ln -s ".$name/.superpowers" "$link" >/dev/null 2>&1
-    ;;
-esac
+if [ "$is_windows" = 1 ]; then
+  # Junctions need no admin rights. MSYS would rewrite /J as a path, so exclude it.
+  MSYS2_ARG_CONV_EXCL='*' cmd /c mklink /J "$(cygpath -w "$link")" "$(cygpath -w "$target")" >/dev/null 2>&1
+else
+  ln -s ".$name/.superpowers" "$link" >/dev/null 2>&1
+fi
 
-if [ ! -L "$link" ]; then
+if [ ! -L "$link" ] || [ ! -d "$link" ]; then
   echo "toolkit: could not create the .superpowers link"
 fi
 exit 0
