@@ -56,11 +56,11 @@ another machine or a teammate, is prompted to add the marketplace and install th
 Or let the CLI write that for you, run from the project's root folder:
 
 ```
-claude plugin marketplace add Santral-34/ai-dev-toolkit
+claude plugin marketplace add Santral-34/ai-dev-toolkit --scope project
 claude plugin install toolkit@ai-dev-toolkit --scope project
 ```
 
-The CLI's default scope is `user`, so never leave out `--scope project`. In the in-app `/plugin` menu,
+The CLI's default scope is `user` for both commands, so never leave out `--scope project`. In the in-app `/plugin` menu,
 pick **project** when it asks for the scope.
 
 The repo is public, so no GitHub access is needed. If the `owner/repo` form fails on a machine
