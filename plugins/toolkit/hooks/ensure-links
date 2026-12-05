@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Keep the .superpowers link in a project pointing into the toolkit folder
+# named by the `@.<name>/settings.md` import in CLAUDE.md.
+# Usage: ensure-links [project_dir]
+# Always exits 0. Stdout is empty unless there is a problem to report.
+
+project_dir="${1:-${CLAUDE_PROJECT_DIR:-}}"
+[ -n "$project_dir" ] || project_dir="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -n "$project_dir" ] || project_dir="$(pwd)"
+
+claude_md="$project_dir/CLAUDE.md"
+[ -f "$claude_md" ] || exit 0
+
+# First line that imports .<name>/settings.md; CR stripped so CRLF files match.
+name="$(tr -d '\r' < "$claude_md" \
+  | grep -m1 -E '^@\.([a-z0-9][a-z0-9._-]*)/settings\.md[[:space:]]*$' \
+  | sed -E 's|^@\.([a-z0-9][a-z0-9._-]*)/settings\.md.*$|\1|')"
+[ -n "$name" ] || exit 0
+
+link="$project_dir/.superpowers"
+target="$project_dir/.$name/.superpowers"
+
+mkdir -p "$target" || { echo "toolkit: could not create $target"; exit 0; }
+
+if [ -L "$link" ]; then
+  exit 0
+fi
+if [ -e "$link" ]; then
+  echo "toolkit: .superpowers exists and is not a link; move it into .$name/.superpowers/ to use the shared scratch folder"
+  exit 0
+fi
+
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    # Junctions need no admin rights. MSYS would rewrite /J as a path, so exclude it.
+    MSYS2_ARG_CONV_EXCL='*' cmd /c mklink /J "$(cygpath -w "$link")" "$(cygpath -w "$target")" >/dev/null 2>&1
+    ;;
+  *)
+    ln -s ".$name/.superpowers" "$link" >/dev/null 2>&1
+    ;;
+esac
+
+if [ ! -L "$link" ]; then
+  echo "toolkit: could not create the .superpowers link"
+fi
+exit 0
