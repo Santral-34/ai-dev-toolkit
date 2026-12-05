@@ -3,6 +3,18 @@
 Every `/toolkit:release*` command reads this file first. It defines the project's config file, how to
 load and validate it, and the rules all release commands share.
 
+## The release commands
+
+| Command | Role |
+|---|---|
+| `/toolkit:release-init` | Drafts `release.json`. The only command that inspects the repo to infer values. |
+| `/toolkit:release-check [version]` | Read-only readiness gate. |
+| `/toolkit:release [version]` | Controlled path: gate, version, notes, changelog entry, opens the release PR, then stops. |
+| `/toolkit:release-tag [version]` | After the release PR is merged: verifies the deploy, tags, publishes the GitHub release, offers to close the shipped issues. |
+| `/toolkit:release-auto [version]` | Autonomous path: `release`, one typed gate, merge, deploy watch, `release-tag`. |
+
+Release notes are drafted by the shared steps in [`notes.md`](notes.md), not by a command.
+
 ## Where the config lives
 
 `.<name>/toolkit/release.json` at the repository root (`git rev-parse --show-toplevel`). It is committed
@@ -119,5 +131,8 @@ Apply defaults for omitted optional keys exactly as the schema states. Then refe
   in the repo and never as a fixed `/tmp/...` name.
 - **Never add `riskCheck.approvalLabel` by hand.** Only the typed-confirmation steps in
   `/toolkit:release` add it.
+- **Release notes live in the release PR body**, below a `<!-- toolkit:release-notes -->` line that
+  `/toolkit:release` always writes. `/toolkit:release-tag` reads them from there, so tagging works in a
+  fresh session.
 - **Merges need the owner's explicit go.** The only merge any command makes without asking is the
   one `/toolkit:release-auto` makes after its typed version gate.
