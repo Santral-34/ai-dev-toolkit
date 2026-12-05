@@ -11,23 +11,13 @@ This repo is a Claude Code **plugin marketplace** named `ai-dev-toolkit`.
 | | `/devtools:grill-me` | Starts a grilling session. It runs only when you type it. |
 | | `/devtools:handoff [focus]` | Writes a handoff document to the OS temp directory so a fresh session can continue. It runs only when you type it. |
 
-## Install (once per machine)
+## Install (per project)
 
-In Claude Code:
+The plugin is installed **per project, never at user scope**. Each project opts in through its own
+`.claude/settings.json`, so it is active only in the repos that chose it.
 
-```
-/plugin marketplace add Santral-34/ai-dev-toolkit
-/plugin install devtools@ai-dev-toolkit
-```
-
-The repo is public, so no GitHub access is needed. If the `owner/repo` form fails on a machine
-without a GitHub SSH key, use the full URL instead:
-`/plugin marketplace add https://github.com/Santral-34/ai-dev-toolkit.git`
-
-### Auto-enable for everyone working in a repo (optional)
-
-Add this to that repo's `.claude/settings.json`. Teammates who open the repo will be prompted to
-add the marketplace and install the plugin:
+Add this to the project's `.claude/settings.json` and commit it. Anyone who opens the repo, you on
+another machine or a teammate, is prompted to add the marketplace and install the plugin:
 
 ```json
 {
@@ -41,6 +31,17 @@ add the marketplace and install the plugin:
   }
 }
 ```
+
+Or, from inside the project in Claude Code:
+
+```
+/plugin marketplace add Santral-34/ai-dev-toolkit
+/plugin install devtools@ai-dev-toolkit --scope project
+```
+
+The repo is public, so no GitHub access is needed. If the `owner/repo` form fails on a machine
+without a GitHub SSH key, use the full URL instead:
+`/plugin marketplace add https://github.com/Santral-34/ai-dev-toolkit.git`
 
 ## Maintain
 
@@ -56,8 +57,8 @@ add the marketplace and install the plugin:
 4. On each machine: `/plugin marketplace update ai-dev-toolkit`. You can also turn on auto-update
    for this marketplace in `/plugin` → Marketplaces.
 
-To add another plugin, create `plugins/<name>/.claude-plugin/plugin.json` and add an entry for it to
-`.claude-plugin/marketplace.json`.
+`devtools` is the one plugin in this repo and ships as a complete set: add new skills and commands
+to it, not to a second plugin.
 
 ## What belongs here
 
